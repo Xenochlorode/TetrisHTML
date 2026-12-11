@@ -1,16 +1,23 @@
-const bob = document.getElementById("bob");
 let points,
-    speed,
-    timer,
+    gameMode,
+    timer = NaN,
+    dropTimer = NaN,
+    time,
     board,
     curPiece;
 
 function start() {
     board = buildBoard(getHeight(), getWidth());
     curPiece = newPiece();
-    timer = dropTimer();
+    gameMode = getMode();
+    if (isNaN(timer)) {
+        clearInterval(timer);
+        clearInterval(dropTimer);
+    }
+    timer = gameTimer();
+    dropTimer = fallTimer();
     points = 0;
-    speed = 1;
+    gameMode = 1;
     printBoard();
 
     // deteta quando se carrega no teclado
@@ -34,8 +41,34 @@ function start() {
     });
 }
 
-function dropTimer() {
-    let time = 0, text = "", dropDown;
+function getMode() {
+    return document.getElementById("mode").value;
+}
+
+function fallTimer() {
+    let delay;
+    switch (gameMode) {
+        case '1': // fácil
+            delay = 950;
+            break;
+        case '2': // médio
+            delay = 725;
+            break;
+        case '3': // difícil
+            delay = 250;
+            break;
+        default: // incremental
+            delay = 1000;
+            if (time % 30 === 0) { //desce a cada 30 segundos
+                delay -= 10;
+            }
+    }
+    return setInterval(moveDown, delay);
+}
+
+function gameTimer() {
+    let text = "";
+    time = 0
     return setInterval(function () {
         time++;
         let mins = Math.floor(time / 60), secs = Math.floor(time % 60);
@@ -43,9 +76,6 @@ function dropTimer() {
             text = ":0";
         } else {
             text = ":";
-        }
-        if (time % 30 === 0) {
-            dropDown -= 5;
         }
         document.getElementById("time").innerHTML = mins + text + secs;
     }, 1000);
