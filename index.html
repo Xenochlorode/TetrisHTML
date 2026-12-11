@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Projeto</title>
+
+    <link href="css/obi-wan.css" rel="stylesheet">
+</head>
+
+<body>
+<label for="height">Altura:</label>
+<input id="height" placeholder="" type="number">
+<br>
+<label for="width">Largura</label>
+<input id="width" placeholder="" type="number">
+<br><br>
+<input onclick="start();" type="submit" value="Aceitar">
+<br><br>
+<button onclick="moveLeft();"><-</button>
+<button onclick="moveRight();">-></button>
+<button onclick="rotate();">@</button>
+<button onclick="moveDown();">\|/</button>
+<br>
+<h3 id="points">Pontuação: 0</h3>
+<h3 id="time">0:00</h3>
+<table id="bob"></table>
+
+<script src="js/pieces.js"></script>
+<script src="js/c-3po.js"></script>
+</body>
+
+</html>

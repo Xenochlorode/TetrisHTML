@@ -1,0 +1,36 @@
+- [ ] main screen
+	- [ ] logo
+		- [ ] colorir as letras
+	- [ ] novo jogo
+		- [ ] escolher dificuldade/velocidade
+			- incremental
+			- fácil
+			- médio
+			- difícil
+	- [ ] carregar dados de previous jogador
+	- [ ] definições
+	- [ ] highscores
+		- [ ] opção para escolher o modo
+- [ ] pausar jogo
+	- [ ] pausar tempo
+	- [ ] parar listener de teclas
+	- [ ] opções de jogo
+- [ ] definições
+	- [ ] mudar teclas para jogar
+	- [ ] mudar tema
+	- [ ] personalizar roundness das peças
+- [x] contar tempo
+	- [ ] variável global
+- [ ] mudar velocidade ao longo do tempo ou com linhas eliminadas
+- [ ] sidebar
+	- [ ] tempo
+	- [ ] pontuação
+	- [ ] velocidade
+- [ ] comandos de voz
+- [ ] comandos de gestos
+- [ ] fim de jogo
+	- [ ] parar tempo e listener de teclas
+	- [ ] mostrar contagem de teclas e tempo
+	- [ ] animação de encher o tabuleiro com peças
+		- for de baixo para cima das linhas do tabu, trocar os pontos por uma letra e atualizar o tabu com setInterval
+	- [ ] perguntar para guardar pontuação, guarda tb definições de jogador e dificuldade

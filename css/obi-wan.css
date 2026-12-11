@@ -1,0 +1,46 @@
+#bob {
+    /*text style*/
+    font-size: 10px;
+    /*No select*/
+    -webkit-user-select: none; /* Safari */
+    -ms-user-select: none; /* Internet Explorer */
+    user-select: none; /* Standard */
+}
+
+.square {
+    text-align: center;
+    height: 25px;
+    width: 25px;
+}
+
+.dot {
+    background-color: #dedede;
+}
+
+.t {
+    background-color: red;
+}
+
+.l {
+    background-color: green;
+}
+
+.j {
+    background-color: blue;
+}
+
+.i {
+    background-color: orange;
+}
+
+.z {
+    background-color: aqua;
+}
+
+.s {
+    background-color: blueviolet;
+}
+
+.o {
+    background-color: salmon;
+}

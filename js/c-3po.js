@@ -1,0 +1,339 @@
+const bob = document.getElementById("bob");
+let points,
+    speed,
+    timer,
+    board,
+    curPiece;
+
+function start() {
+    board = buildBoard(getHeight(), getWidth());
+    curPiece = newPiece();
+    timer = dropTimer();
+    points = 0;
+    speed = 1;
+    printBoard();
+
+    // deteta quando se carrega no teclado
+    document.addEventListener("keydown", function (event) {
+        switch (event.key) {
+            case "ArrowRight":
+                moveRight();
+                break;
+            case "ArrowLeft":
+                moveLeft();
+                break;
+            case "ArrowDown":
+                moveDown();
+                break;
+            case "ArrowUp":
+                rotate();
+                break;
+            default:
+                break;
+        }
+    });
+}
+
+function dropTimer() {
+    let time = 0, text = "", dropDown;
+    return setInterval(function () {
+        time++;
+        let mins = Math.floor(time / 60), secs = Math.floor(time % 60);
+        if (secs < 10) {
+            text = ":0";
+        } else {
+            text = ":";
+        }
+        if (time % 30 === 0) {
+            dropDown -= 5;
+        }
+        document.getElementById("time").innerHTML = mins + text + secs;
+    }, 1000);
+}
+
+function printBoard() {
+    document.getElementById("bob").remove();
+    const table = document.createElement("table");
+    table.setAttribute("id", "bob");
+    // cria um tabuleiro igual ao atual
+    let auxBoard = getMatrixClone(board);
+    // congela a peça no tabuleiro auxiliar
+    auxBoard = freezePiece(auxBoard);
+
+    auxBoard.forEach(line => {
+        const row = document.createElement("tr");
+        line.forEach(bit => {
+            const cell = document.createElement("td");
+            cell.setAttribute("class", "square")
+            switch (bit) {
+                case 'T':
+                    cell.className += " t";
+                    break;
+                case 'L':
+                    cell.className += " l";
+                    break;
+                case 'J':
+                    cell.className += " j";
+                    break;
+                case 'I':
+                    cell.className += " i";
+                    break;
+                case 'Z':
+                    cell.className += " z";
+                    break;
+                case 'S':
+                    cell.className += " s";
+                    break;
+                case 'O':
+                    cell.className += " o";
+                    break;
+                default:
+                    cell.className += " dot";
+                    break;
+            }
+            if (bit !== '.') {
+                cell.textContent = bit;
+            }
+
+            row.appendChild(cell);
+        });
+        table.appendChild(row);
+    });
+    document.body.appendChild(table);
+}
+
+function freezePiece(bod) {
+    // itera pelas linhas e colunas da peça atual
+    for (let i = 0; i < curPiece.shape.length; i++) {
+        for (let j = 0; j < curPiece.shape[i].length; j++) {
+            // verifica se a posição está vazia
+            if (curPiece.shape[i][j] !== '.') {
+                // se não estiver, vai à localização de cada bocado da peça e adiciona-o ao tabuleiro
+                bod[curPiece.pos[0] + i][curPiece.pos[1] + j] = curPiece.shape[i][j];
+                // board[curPiece.pos[0] + i][curPiece.pos[1] + j] = '.';
+            }
+        }
+    }
+    return bod;
+}
+
+function rotatePiece(piece) {
+    const auxPiece = new Array(piece.shape[0].length);
+    for (let i = 0; i < auxPiece.length; i++) {
+        auxPiece[i] = new Array(piece.shape.length);
+    }
+    for (let i = 0; i < piece.shape.length; i++) {
+        for (let j = 0; j < piece.shape[i].length; j++) {
+            auxPiece[j][piece.shape.length - i - 1] = piece.shape[i][j];
+        }
+    }
+    piece.shape = auxPiece;
+    return piece;
+}
+
+function deleteFullLines() {
+    // itera pelas linhas do tabuleiro
+    let deletedLines = 0;
+    for (let i = 0; i < board.length; i++) {
+        let fullBits = 0;
+        // itera pelas partes do tabuleiro
+        for (let j = 0; j < board[i].length; j++) {
+            if (board[i][j] !== '.') {
+                fullBits++;
+            }
+        }
+        if (fullBits === getWidth()) {
+            // remover linha
+            board.splice(i, 1);
+            deletedLines++;
+            // criar uma linha vazia no topo
+            const line = [];
+            for (let j = 0; j < fullBits; j++) {
+                // alert("hello!");
+                line.push('.');
+            }
+            board.unshift(line);
+        }
+    }
+    awardPoints(deletedLines);
+}
+
+function awardPoints(deletedLines) {
+    switch (deletedLines) {
+        case 1:
+        case 2:
+            points += 50 * deletedLines;
+            break;
+        case 3:
+            points += 250;
+            break;
+        case 4:
+            points += 500;
+            break;
+        default:
+            break;
+    }
+    document.getElementById("points").innerHTML = "Pontuação: " + points;
+}
+
+function canMove(move) {
+    // itera por todos os bocados da peça
+    for (let i = 0; i < curPiece.shape.length; i++) {
+        for (let j = 0; j < curPiece.shape[i].length; j++) {
+            // verifica se posição da peça está vazia
+            if (curPiece.shape[i][j] !== '.') {
+                // newX é a coordenada x da peça + j (coordenada x do bocado na peça) + o movimento a fazer
+                const newX = curPiece.pos[1] + j + move[1];
+                const newY = curPiece.pos[0] + i + move[0];
+                // verifica se newX está dentro das fronteiras do tabuleiro e se newY está para baixo do tabuleiro
+                if (newX > board[0].length || newX < 0 || newY >= board.length) {
+                    // alert("can't move! outside");
+                    return false;
+                }
+                // verifica se a posição do tabuleiro não está vazia
+                if (board[newY][newX] !== '.') {
+                    // alert("can't move! is full");
+                    return false;
+                }
+            }
+        }
+    }
+    return true;
+}
+
+function canRotate() {
+    // se for quadrado don't bother
+    if (curPiece.pieceType === 'O') {
+        return false;
+    }
+    let auxPiece = clonePiece(curPiece);
+    auxPiece = rotatePiece(auxPiece);
+
+    // verifica se fica fora do tabuleiro
+    if (curPiece.pos[1] + auxPiece.shape[0].length > getWidth()) {
+        return false;
+    }
+    // itera pelos bocados da peça
+    for (let i = 0; i < auxPiece.length; i++) {
+        for (let j = 0; j < auxPiece[0].length; j++) {
+            // verifica se o bocado está vazio
+            if (auxPiece[i][j] !== '.') {
+                // coordenada do bocado da peça no tabuleiro
+                let x = curPiece.pos[1] + j;
+                let y = curPiece.pos[0] + i;
+                // verifica se as coordenadas do tabuleiro estão ocupadas
+                if (board[y][x] !== '.') {
+                    return false;
+                }
+            }
+        }
+    }
+    return true;
+}
+
+function buildBoard(height, width) {
+    const board = [];
+    for (let i = 0; i < height; i++) {
+        const line = [];
+        for (let j = 0; j < width; j++) {
+            line[j] = '.';
+        }
+        board[i] = line;
+    }
+    return board;
+}
+
+function getMatrixClone(matrix) {
+    const auxMatrix = [];
+    for (let i = 0; i < matrix.length; i++) {
+        auxMatrix[i] = matrix[i].slice();
+    }
+    return auxMatrix;
+}
+
+function clonePiece(piece) {
+    return {
+        pieceType: piece.pieceType,
+        shape: getMatrixClone(piece.shape),
+        pos: piece.pos.slice()
+    }
+}
+
+function newPiece() {
+    // gera um número aleatório de 0 a 6 para escolher uma peça
+    let piece
+    switch (Math.floor(Math.random() * 7)) {
+        case 0:
+            piece = clonePiece(PieceT);
+            piece.pos = [0, Math.round(getWidth() / 2) - 2];
+            break;
+        case 1:
+            piece = clonePiece(PieceL);
+            piece.pos = [0, Math.round(getWidth() / 2) - 1];
+            break;
+        case 2:
+            piece = clonePiece(PieceJ);
+            piece.pos = [0, Math.round(getWidth() / 2) - 2];
+            break;
+        case 3:
+            piece = clonePiece(PieceI);
+            piece.pos = [0, Math.round(getWidth() / 2) - 1];
+            break;
+        case 4:
+            piece = clonePiece(PieceS);
+            piece.pos = [0, Math.round(getWidth() / 2) - 2];
+            break;
+        case 5:
+            piece = clonePiece(PieceZ);
+            piece.pos = [0, Math.round(getWidth() / 2) - 2];
+            break;
+        default:
+            piece = clonePiece(PieceO);
+            piece.pos = [0, Math.round(getWidth() / 2) - 1];
+    }
+
+    for (let i = 0; i <= 3; i++) {
+        if (board[i][piece.pos[1]] !== '.') {
+            piece.shape = piece.shape.slice(0, i);
+        }
+    }
+
+
+    return piece;
+}
+
+function moveRight() {
+    if (canMove([0, 1])) {
+        curPiece.pos[1]++;
+    }
+    printBoard();
+}
+
+function moveLeft() {
+    if (canMove([0, -1])) {
+        curPiece.pos[1]--;
+    }
+    printBoard();
+}
+
+function moveDown() {
+    if (canMove([1, 0])) {
+        curPiece.pos[0]++;
+    } else {
+        board = freezePiece(board, curPiece);
+        deleteFullLines();
+        if (curPiece.pos[0] === 0) {
+            clearInterval(timer);
+        } else {
+            curPiece = newPiece();
+        }
+    }
+    printBoard();
+}
+
+function rotate() {
+    if (canRotate()) {
+        curPiece = rotatePiece(curPiece);
+    }
+    printBoard();
+}
