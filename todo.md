@@ -21,9 +21,10 @@
     - [ ] personalizar roundness das peças
 - [x] contar tempo
     - [x] variável global
+- [ ] hard drop (aterrar a peça instantaneamente)
 - [ ] modos de jogo
     - [x] fácil/médio/difícil
-    - [ ] mudar velocidade ao longo do tempo ou com linhas eliminadas
+    - [ ] mudar velocidade com linhas eliminadas
 - [ ] sidebar
     - [ ] tempo
     - [ ] pontuação
@@ -31,8 +32,8 @@
 - [ ] comandos de voz
 - [ ] comandos de gestos
 - [ ] fim de jogo
-    - [ ] parar tempo e listener de teclas
+    - [x] parar tempo e listener de teclas
     - [ ] mostrar contagem de teclas e tempo
     - [ ] animação de encher o tabuleiro com peças
         - for de baixo para cima das linhas do tabu, trocar os pontos por uma letra e atualizar o tabu com setInterval
-    - [ ] perguntar para guardar pontuação, guarda tb definições de jogador e dificuldade
+    - [ ] perguntar para guardar pontuação, guarda também definições de jogador e dificuldade

@@ -1,44 +1,55 @@
 let points,
+    level,
     gameMode,
     timer = NaN,
     dropTimer = NaN,
     time,
     board,
-    curPiece;
+    curPiece,
+    clearedLines;
 
 function start() {
     board = buildBoard(getHeight(), getWidth());
     curPiece = newPiece();
     gameMode = getMode();
-    if (isNaN(timer)) {
+    if (!isNaN(timer)) {
         clearInterval(timer);
         clearInterval(dropTimer);
     }
     timer = gameTimer();
     dropTimer = fallTimer();
-    points = 0;
-    gameMode = 1;
+    points = clearedLines = 0;
+    level = 1;
+
     printBoard();
 
     // deteta quando se carrega no teclado
-    document.addEventListener("keydown", function (event) {
-        switch (event.key) {
-            case "ArrowRight":
-                moveRight();
-                break;
-            case "ArrowLeft":
-                moveLeft();
-                break;
-            case "ArrowDown":
-                moveDown();
-                break;
-            case "ArrowUp":
-                rotate();
-                break;
-            default:
-                break;
-        }
-    });
+    document.addEventListener("keydown", keyboardListener);
+}
+
+function keyboardListener(event) {
+    switch (event.key) {
+        case "ArrowRight":
+            moveRight();
+            break;
+        case "ArrowLeft":
+            moveLeft();
+            break;
+        case "ArrowDown":
+            moveDown();
+            break;
+        case "ArrowUp":
+            rotate();
+            break;
+        default:
+            break;
+    }
+}
+
+function endGame() {
+    clearInterval(timer);
+    clearInterval(dropTimer);
+    document.removeEventListener("keydown", keyboardListener);
 }
 
 function getMode() {
@@ -49,19 +60,16 @@ function fallTimer() {
     let delay;
     switch (gameMode) {
         case '1': // fácil
-            delay = 950;
+            delay = 650;
             break;
         case '2': // médio
-            delay = 725;
+            delay = 500;
             break;
         case '3': // difícil
             delay = 250;
             break;
-        default: // incremental
-            delay = 1000;
-            if (time % 30 === 0) { //desce a cada 30 segundos
-                delay -= 10;
-            }
+        default: // incremental velocidade inicial muda-se em awardPoints()
+            delay = 750;
     }
     return setInterval(moveDown, delay);
 }
@@ -77,7 +85,7 @@ function gameTimer() {
         } else {
             text = ":";
         }
-        document.getElementById("time").innerHTML = mins + text + secs;
+        document.getElementById("time").innerHTML = mins + text + secs + " - " + level + " " + clearedLines;
     }, 1000);
 }
 
@@ -185,23 +193,35 @@ function deleteFullLines() {
             board.unshift(line);
         }
     }
-    awardPoints(deletedLines);
+    if (deletedLines > 0) {
+        awardPoints(deletedLines);
+    }
 }
 
 function awardPoints(deletedLines) {
+    clearedLines += deletedLines
     switch (deletedLines) {
         case 1:
+            points += 100 * level;
+            break;
         case 2:
-            points += 50 * deletedLines;
+            points += 300 * level;
             break;
         case 3:
-            points += 250;
+            points += 500 * level;
             break;
         case 4:
-            points += 500;
+            points += 800 * level;
             break;
         default:
             break;
+    }
+
+    if (gameMode === '0' && clearedLines % 10 === 0) { // TODO: não funciona quando é eliminada mais do que uma linha ao mesmo tempo, e.g. 19 + 2 = 21
+        console.log("hello");
+        level++;
+        clearInterval(dropTimer);
+        dropTimer = setInterval(moveDown, Math.max(175, 750 - level * 50));
     }
     document.getElementById("points").innerHTML = "Pontuação: " + points;
 }
@@ -290,6 +310,8 @@ function clonePiece(piece) {
 }
 
 function newPiece() {
+    // TODO: array com 7 elementos escolher aleatoriamente um deles e eliminá-lo e depois um segundo e por aí em diante para escolher as 7
+    // pô-las todas num array, quando esse chegar ao fim criar outro
     // gera um número aleatório de 0 a 6 para escolher uma peça
     let piece
     switch (Math.floor(Math.random() * 7)) {
@@ -322,13 +344,6 @@ function newPiece() {
             piece.pos = [0, Math.round(getWidth() / 2) - 1];
     }
 
-    for (let i = 0; i <= 3; i++) {
-        if (board[i][piece.pos[1]] !== '.') {
-            piece.shape = piece.shape.slice(0, i);
-        }
-    }
-
-
     return piece;
 }
 
@@ -353,7 +368,7 @@ function moveDown() {
         board = freezePiece(board, curPiece);
         deleteFullLines();
         if (curPiece.pos[0] === 0) {
-            clearInterval(timer);
+            endGame();
         } else {
             curPiece = newPiece();
         }
