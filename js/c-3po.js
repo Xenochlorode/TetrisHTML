@@ -12,9 +12,10 @@ function start() {
     board = buildBoard(getHeight(), getWidth());
     curPiece = newPiece();
     gameMode = getMode();
-    if (!isNaN(timer)) {
+    if (!isNaN(timer)) { //jogo recomeçado
         clearInterval(timer);
         clearInterval(dropTimer);
+        document.getElementById("points").innerText = "Pontuação: 0";
     }
     timer = gameTimer();
     dropTimer = fallTimer();
@@ -69,14 +70,14 @@ function fallTimer() {
             delay = 250;
             break;
         default: // incremental velocidade inicial muda-se em awardPoints()
-            delay = 750;
+            delay = 700;
     }
     return setInterval(moveDown, delay);
 }
 
 function gameTimer() {
     let text = "";
-    time = 0
+    time = 0;
     return setInterval(function () {
         time++;
         let mins = Math.floor(time / 60), secs = Math.floor(time % 60);
@@ -199,7 +200,6 @@ function deleteFullLines() {
 }
 
 function awardPoints(deletedLines) {
-    clearedLines += deletedLines
     switch (deletedLines) {
         case 1:
             points += 100 * level;
@@ -217,11 +217,15 @@ function awardPoints(deletedLines) {
             break;
     }
 
-    if (gameMode === '0' && clearedLines % 10 === 0) { // TODO: não funciona quando é eliminada mais do que uma linha ao mesmo tempo, e.g. 19 + 2 = 21
-        console.log("hello");
-        level++;
-        clearInterval(dropTimer);
-        dropTimer = setInterval(moveDown, Math.max(175, 750 - level * 50));
+    // para evitar não aumentar o nível quando se elimina 2 ou + linhas e passa de 19 para 21 sem parar no 20
+    for (let i = 0; i < deletedLines; i++) {
+        clearedLines++;
+        if (gameMode === '0' && clearedLines % 10 === 0) {
+            console.log("hello");
+            level++;
+            clearInterval(dropTimer);
+            dropTimer = setInterval(moveDown, Math.max(175, 700 - level * 50));
+        }
     }
     document.getElementById("points").innerHTML = "Pontuação: " + points;
 }
