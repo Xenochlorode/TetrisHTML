@@ -26,6 +26,8 @@ function start() {
 
     // deteta quando se carrega no teclado
     document.addEventListener("keydown", keyboardListener);
+    // retira o foco do botão
+    document.activeElement.blur();
 }
 
 function keyboardListener(event) {
@@ -39,6 +41,7 @@ function keyboardListener(event) {
         case "ArrowDown":
             moveDown();
             break;
+        case " ":
         case "ArrowUp":
             rotate();
             break;
@@ -52,6 +55,7 @@ function resumeGame() {
     dropTimer = fallTimer();
     document.getElementById("pause").value = "Pausar";
     document.getElementById("pause").onclick = pauseGame;
+    document.activeElement.blur();
 }
 
 function pauseGame() {
@@ -60,6 +64,7 @@ function pauseGame() {
     document.removeEventListener("keydown", keyboardListener);
     document.getElementById("pause").value = "Resumir";
     document.getElementById("pause").onclick = resumeGame;
+    document.activeElement.blur();
 }
 
 function endGame() {
@@ -155,9 +160,6 @@ function printBoard() {
                     cell.className += " dot";
                     break;
             }
-            if (bit !== '.') {
-                cell.textContent = bit;
-            }
 
             row.appendChild(cell);
         });
@@ -174,7 +176,6 @@ function freezePiece(bod) {
             if (curPiece.shape[i][j] !== '.') {
                 // se não estiver, vai à localização de cada bocado da peça e adiciona-o ao tabuleiro
                 bod[curPiece.pos[0] + i][curPiece.pos[1] + j] = curPiece.shape[i][j];
-                // board[curPiece.pos[0] + i][curPiece.pos[1] + j] = '.';
             }
         }
     }
@@ -342,7 +343,7 @@ function newPiece() {
     // TODO: array com 7 elementos escolher aleatoriamente um deles e eliminá-lo e depois um segundo e por aí em diante para escolher as 7
     // pô-las todas num array, quando esse chegar ao fim criar outro
     // gera um número aleatório de 0 a 6 para escolher uma peça
-    let piece
+    let piece;
     switch (Math.floor(Math.random() * 7)) {
         case 0:
             piece = clonePiece(PieceT);
