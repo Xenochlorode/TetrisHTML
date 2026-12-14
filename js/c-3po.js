@@ -12,6 +12,8 @@ function start() {
     board = buildBoard(getHeight(), getWidth());
     curPiece = newPiece();
     gameMode = getMode();
+    points = clearedLines = time = 0;
+    level = 1;
     if (!isNaN(timer)) { //jogo recomeçado
         clearInterval(timer);
         clearInterval(dropTimer);
@@ -19,8 +21,6 @@ function start() {
     }
     timer = gameTimer();
     dropTimer = fallTimer();
-    points = clearedLines = 0;
-    level = 1;
 
     printBoard();
 
@@ -47,10 +47,36 @@ function keyboardListener(event) {
     }
 }
 
+function resumeGame() {
+    timer = gameTimer();
+    dropTimer = fallTimer();
+    document.getElementById("pause").value = "Pausar";
+    document.getElementById("pause").onclick = pauseGame;
+}
+
+function pauseGame() {
+    clearInterval(timer);
+    clearInterval(dropTimer);
+    document.removeEventListener("keydown", keyboardListener);
+    document.getElementById("pause").value = "Resumir";
+    document.getElementById("pause").onclick = resumeGame;
+}
+
 function endGame() {
     clearInterval(timer);
     clearInterval(dropTimer);
     document.removeEventListener("keydown", keyboardListener);
+    if (confirm("Queres salvar a tua pontuação")) {
+        let name, nameExists, override;
+        do {
+            name = prompt("Qual é o teu nome?");
+            nameExists = localStorage.getItem(name) === null;
+            if (nameExists) {
+                override = confirm("Já existe um jogador com esse nome. Queres sobrescreve-lo?");
+            }
+        } while (!nameExists || override); // sai do loop quando o nome não existir ou quando se sobrescrever os dados desse nome
+        localStorage.setItem(name, JSON.stringify({pontuacao: points, tempo: time}));
+    }
 }
 
 function getMode() {
@@ -69,15 +95,14 @@ function fallTimer() {
         case '3': // difícil
             delay = 250;
             break;
-        default: // incremental velocidade inicial muda-se em awardPoints()
-            delay = 700;
+        default: // incremental
+            delay = Math.max(175, 750 - level * 50);
     }
     return setInterval(moveDown, delay);
 }
 
 function gameTimer() {
     let text = "";
-    time = 0;
     return setInterval(function () {
         time++;
         let mins = Math.floor(time / 60), secs = Math.floor(time % 60);
@@ -217,7 +242,7 @@ function awardPoints(deletedLines) {
             break;
     }
 
-    // para evitar não aumentar o nível quando se elimina 2 ou + linhas e passa de 19 para 21 sem parar no 20
+    // evita não aumentar o nível quando se elimina 2 ou + linhas
     for (let i = 0; i < deletedLines; i++) {
         clearedLines++;
         if (gameMode === '0' && clearedLines % 10 === 0) {

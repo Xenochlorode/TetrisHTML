@@ -22,9 +22,9 @@
 - [x] contar tempo
     - [x] variável global
 - [ ] hard drop (aterrar a peça instantaneamente)
-- [ ] modos de jogo
+- [x] modos de jogo
     - [x] fácil/médio/difícil
-    - [ ] mudar velocidade com linhas eliminadas
+    - [x] mudar velocidade com linhas eliminadas
 - [ ] sidebar
     - [ ] tempo
     - [ ] pontuação
