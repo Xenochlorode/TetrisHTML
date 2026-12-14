@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-pt">
+
+<head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0"
+          name="viewport">
+    <meta content="ie=edge" http-equiv="X-UA-Compatible">
+    <title>Tetris</title>
+    <link crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+          integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" rel="stylesheet">
+
+    <link href="css/anakin.css" rel="stylesheet">
+</head>
+
+<body>
+<div class="container position-relative">
+    <div class="row">
+        <div class="col-6">
+            <!--TODO: logo here-->
+            <table id="logo"></table>
+        </div>
+    </div>
+    <div class="row">
+
+    </div>
+</div>
+<script crossorigin="anonymous" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    let logo = ". . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .\n" +
+        ". O O O O I I I I I I I I . . S S S S S S . . S S T I I I I I I I I . I I I I J J J . . . . . Z Z T T T . . J J S S . .\n" +
+        ". O O O O T T T I I I I . . S S S S S S . . S S T T T T T I I I I . . O O O O O S J . . . . . . Z Z T . . L J S S O O .\n" +
+        ". . . . . S T I . . . . . . O O . . . . . . . . . T Z T . . . . . . . O O O O O S S . . . . . . O O I . . L J . . O O .\n" +
+        ". . . . . S S I . . . . . . O O . . . . . . . . . Z Z Z . . . . . . O O . . . T S J . . . . . . O O I . . L L . . . . .\n" +
+        ". . . . . I S I . . . . . . J J . . . . . . . . . Z Z Z . . . . . . O O . . . T T J . . . . . . O O I . . . Z Z . . . .\n" +
+        ". . . . . I I I . . . . . . J J J J O O . . . . . I Z I . . . . . . O O . . . T J J . . . . . . O O I . . . . Z Z . . .\n" +
+        ". . . . . I I I . . . . . . J S S J O O . . . . . I I I . . . . . . O O T I I I I . . . . . . . L L L . . . . . Z Z . .\n" +
+        ". . . . . I I I . . . . . . S S . . . . . . . . . I I I . . . . . . O O T T Z Z Z Z . . . . . . L S S . . . . . . Z Z .\n" +
+        ". . . . . I I I . . . . . . I L . . . . . . . . . I I I . . . . . . O O T . . Z Z Z Z . . . . . S S L . . . . . . O 0 .\n" +
+        ". . . . . I I I . . . . . . I L . . . . . . . . . L I T . . . . . . O O . . . . Z Z Z Z . . . . L L L . . O O . . O O .\n" +
+        ". . . . . I O O . . . . . . I L L J J J . . . . . L T T . . . . . . O O . . . . . Z Z Z Z . . . T Z Z . . O O S S S S .\n" +
+        ". . . . . I O O . . . . . . I I I I I J . . . . . L L T . . . . . . O O . . . . . . I I I I . T T T Z Z . . S S S S . .\n" +
+        ". . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .";
+    let table = document.createElement("table");
+    let row = document.createElement("tr");
+    for (let i = 0; i < logo.length; i++) {
+        let cell = document.createElement("td");
+        cell.textContent = logo[i];
+        row.appendChild(cell);
+        if (logo[i] === "\\") {
+            i++;
+            document.appendChild(row);
+            row = document.createElement("tr");
+        }
+    }
+</script>
+</body>
+
+</html>
