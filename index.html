@@ -24,21 +24,66 @@
         <div class="col-12">
             <ul>
                 <li>
-                    <button class="main-menu" id="newGame" onclick="newGame();">Novo Jogo</button>
+                    <button class="main-menu" data-bs-target="#newGameModal" data-bs-toggle="modal" id="newGame">Novo
+                        Jogo
+                    </button>
                 </li>
                 <li>
                     <button class="main-menu" id="player">Carregar Jogador</button>
                 </li>
                 <li>
                     <button class="main-menu" data-bs-target="#settingsModal" data-bs-toggle="modal" id="settings"
-                            type="button">
-                        Definições
+                            type="button">Definições
                     </button>
                 </li>
             </ul>
         </div>
     </div>
 </div>
+
+<div class="container">
+    <div class="row">
+        <div class="col-12">
+            <div aria-hidden="true" aria-labelledby="newGame" class="modal fade" id="newGameModal" tabindex="-1">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h1 class="modal-title fs-5" id="exampleModalLabel">Dificuldade</h1>
+                            <button aria-label="Close" class="btn-close" data-bs-dismiss="modal" type="button"></button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="row justify-content-center">
+                                <div class="row justify-content-center">
+                                    <div class="col-3">
+                                        <button class="newGameButton top" data-bs-dismiss="modal"
+                                                onclick="newGame('1');">Fácil
+                                        </button>
+                                    </div>
+                                    <div class="col-3">
+                                        <button class="newGameButton top" data-bs-dismiss="modal"
+                                                onclick="newGame('2');">Médio
+                                        </button>
+                                    </div>
+                                    <div class="col-3">
+                                        <button class="newGameButton top" data-bs-dismiss="modal"
+                                                onclick="newGame('3');">Difícil
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="col-4">
+                                    <button class="newGameButton" id="incremental" onclick="newGame('0');">
+                                        Incremental
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
 <div class="container">
     <div class="row">
         <div class="col-12">
@@ -64,8 +109,10 @@
 </div>
 <script crossorigin="anonymous" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
         src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/c-3po.js"></script>
 <script>
-    function newGame() {
+    function newGame(mode) {
+        sessionStorage.setItem("gameMode", mode)
         window.location.href = "tetris.html";
     }
 </script>

@@ -1,5 +1,7 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+
 body {
-    min-height: 50vh;
+    font-family: "VT323", monospace, "Adwaita Mono";
 }
 
 ul {
@@ -8,11 +10,12 @@ ul {
 }
 
 .main-menu {
-    width: 75%;
+    font-size: 35px;
+    width: 100%;
 }
 
 button {
-    border-width: 2px;
+    border-width: 5px;
     border-style: outset;
     margin: 5px auto;
 }
@@ -22,20 +25,35 @@ button:hover {
 }
 
 #newGame {
-    background-color: #8839ef;
+    background-color: #d20f39;
+    border-color: #d20f39;
 }
 
 #player {
-    background-color: #04a5e5;
+    background-color: #1e66f5;
+    border-color: #1e66f5;
 }
 
 #settings {
     background-color: #df8e1d;
+    border-color: #df8e1d;
 }
 
 .newGameButton {
     background-color: #8839ef;
+    border-color: #8839ef;
     color: #ccd0da;
+    width: 125%;
+    font-size: larger;
+    font-weight: bold;
+}
+
+.top {
+    margin-bottom: 2px;
+}
+
+#incremental {
+    margin-top: 0;
 }
 
 .modal-content {

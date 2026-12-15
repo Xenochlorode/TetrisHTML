@@ -10,10 +10,10 @@ let points,
 const height = 16,
     width = 10;
 
-function start(mode) {
+function start() {
     board = buildBoard(height, width);
     curPiece = newPiece();
-    gameMode = mode;
+    gameMode = getGameMode();
     points = clearedLines = time = 0;
     level = 1;
     if (!isNaN(timer)) { //jogo recomeçado
@@ -109,8 +109,8 @@ async function endGame() {
     }
 }
 
-function getMode() {
-    return document.getElementById("mode").value;
+function getGameMode() {
+    return sessionStorage.getItem("gameMode");
 }
 
 function fallTimer() {
@@ -123,7 +123,7 @@ function fallTimer() {
             delay = 500;
             break;
         case '3': // difícil
-            delay = 250;
+            delay = 175;
             break;
         default: // incremental
             delay = Math.max(175, 750 - level * 50);
@@ -239,7 +239,6 @@ function deleteFullLines() {
             // criar uma linha vazia no topo
             const line = [];
             for (let j = 0; j < fullBits; j++) {
-                // alert("hello!");
                 line.push('.');
             }
             board.unshift(line);
@@ -272,9 +271,8 @@ function awardPoints(deletedLines) {
     for (let i = 0; i < deletedLines; i++) {
         clearedLines++;
         if (gameMode === '0' && clearedLines % 7 === 0) {
-            console.log("hello");
             level++;
-            clearInterval(dropTimer);
+            clearInterval(dropTimer)
             console.log(level);
             dropTimer = setInterval(moveDown, Math.max(175, 700 - level * 50));
         }

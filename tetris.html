@@ -6,45 +6,11 @@
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
     <title>Tetris</title>
 
-    <link crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
-          integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" rel="stylesheet">
 
     <link href="css/obi-wan.css" rel="stylesheet">
 </head>
 
-<body>
-<div aria-hidden="true" aria-labelledby="newGame" class="modal fade" id="newGameDialog" tabindex="-1">
-    <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h1 class="modal-title fs-5" id="exampleModalLabel">Dificuldade</h1>
-            </div>
-            <div class="modal-body">
-                <div class="row justify-content-center">
-                    <div class="col-4">
-                        <button class="newGameButton" data-bs-dismiss="modal" onclick="start(0);">Incremental
-                        </button>
-                    </div>
-                    <div class="row justify-content-center">
-                        <div class="col-4">
-                            <button class="newGameButton bottom" data-bs-dismiss="modal" onclick="start(1);">Fácil
-                            </button>
-                        </div>
-                        <div class="col-4">
-                            <button class="newGameButton bottom" data-bs-dismiss="modal" onclick="start(2);">Médio
-                            </button>
-                        </div>
-                        <div class="col-4">
-                            <button class="newGameButton bottom" data-bs-dismiss="modal" onclick="start(3);">Difícil
-                            </button>
-                        </div>
-
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
+<body onload="start()">
 <label for="mode">Modo de jogo</label>
 <input id="mode" max="3" min="0" placeholder="" type="number">
 <br><br>
@@ -64,15 +30,9 @@
 <h3 id="time">0:00</h3>
 <table id="bob"></table>
 
-<script crossorigin="anonymous" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
-        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
 <script src="js/pieces.js"></script>
 <script src="js/c-3po.js"></script>
 
-<script>
-    const modal = new bootstrap.Modal(document.getElementById("newGameDialog"));
-    modal.show();
-</script>
 </body>
 
 </html>
