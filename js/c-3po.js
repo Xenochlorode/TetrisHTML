@@ -7,11 +7,13 @@ let points,
     board,
     curPiece,
     clearedLines;
+const height = 16,
+    width = 10;
 
-function start() {
-    board = buildBoard(getHeight(), getWidth());
+function start(mode) {
+    board = buildBoard(height, width);
     curPiece = newPiece();
-    gameMode = getMode();
+    gameMode = mode;
     points = clearedLines = time = 0;
     level = 1;
     if (!isNaN(timer)) { //jogo recomeçado
@@ -67,17 +69,40 @@ function pauseGame() {
     document.activeElement.blur();
 }
 
-function endGame() {
+async function endGame() {
     clearInterval(timer);
     clearInterval(dropTimer);
     document.removeEventListener("keydown", keyboardListener);
-    if (confirm("Queres salvar a tua pontuação")) {
+    // animação que enche o tabuleiro com bits da última peça
+    for (let i = board.length - 1; i >= 0; i--) {
+        for (let j = board[i].length - 1; j >= 0; j--) {
+            board[i][j] = curPiece.pieceType;
+        }
+        printBoard();
+        // pausa a função
+        await new Promise(resolve => setTimeout(resolve, 100));
+    }
+    // cria uma linha vazia
+    const emptyLine = buildBoard(board[0].length, 1);
+    // retira a peça do tabuleiro
+    curPiece.shape = '.';
+    // despeja o tabuleiro
+    for (let i = height; i >= 0; i--) {
+        // remove as linhas do fundo
+        board.splice(-1, 1);
+        // adiciona linhas vazias no topo do tabuleiro
+        board.unshift(emptyLine);
+        printBoard();
+        await new Promise(resolve => setTimeout(resolve, 100));
+    }
+    if (confirm("Queres salvar a tua pontuação?")) {
         let name, nameExists, override;
         do {
             name = prompt("Qual é o teu nome?");
             nameExists = localStorage.getItem(name) === null;
             if (nameExists) {
-                override = confirm("Já existe um jogador com esse nome. Queres sobrescreve-lo?");
+                const otherPoints = JSON.parse(localStorage.getItem(name)).pontuacao;
+                override = confirm(`Já existe um jogador com esse nome com ${otherPoints}. Queres sobrescreve-lo?`);
             }
         } while (!nameExists || override); // sai do loop quando o nome não existir ou quando se sobrescrever os dados desse nome
         localStorage.setItem(name, JSON.stringify({pontuacao: points, tempo: time}));
@@ -207,7 +232,7 @@ function deleteFullLines() {
                 fullBits++;
             }
         }
-        if (fullBits === getWidth()) {
+        if (fullBits === width) {
             // remover linha
             board.splice(i, 1);
             deletedLines++;
@@ -246,10 +271,11 @@ function awardPoints(deletedLines) {
     // evita não aumentar o nível quando se elimina 2 ou + linhas
     for (let i = 0; i < deletedLines; i++) {
         clearedLines++;
-        if (gameMode === '0' && clearedLines % 10 === 0) {
+        if (gameMode === '0' && clearedLines % 7 === 0) {
             console.log("hello");
             level++;
             clearInterval(dropTimer);
+            console.log(level);
             dropTimer = setInterval(moveDown, Math.max(175, 700 - level * 50));
         }
     }
@@ -290,7 +316,7 @@ function canRotate() {
     auxPiece = rotatePiece(auxPiece);
 
     // verifica se fica fora do tabuleiro
-    if (curPiece.pos[1] + auxPiece.shape[0].length > getWidth()) {
+    if (curPiece.pos[1] + auxPiece.shape[0].length > width) {
         return false;
     }
     // itera pelos bocados da peça
@@ -347,31 +373,31 @@ function newPiece() {
     switch (Math.floor(Math.random() * 7)) {
         case 0:
             piece = clonePiece(PieceT);
-            piece.pos = [0, Math.round(getWidth() / 2) - 2];
+            piece.pos = [0, Math.round(width / 2) - 2];
             break;
         case 1:
             piece = clonePiece(PieceL);
-            piece.pos = [0, Math.round(getWidth() / 2) - 1];
+            piece.pos = [0, Math.round(width / 2) - 1];
             break;
         case 2:
             piece = clonePiece(PieceJ);
-            piece.pos = [0, Math.round(getWidth() / 2) - 2];
+            piece.pos = [0, Math.round(width / 2) - 2];
             break;
         case 3:
             piece = clonePiece(PieceI);
-            piece.pos = [0, Math.round(getWidth() / 2) - 1];
+            piece.pos = [0, Math.round(width / 2) - 1];
             break;
         case 4:
             piece = clonePiece(PieceS);
-            piece.pos = [0, Math.round(getWidth() / 2) - 2];
+            piece.pos = [0, Math.round(width / 2) - 2];
             break;
         case 5:
             piece = clonePiece(PieceZ);
-            piece.pos = [0, Math.round(getWidth() / 2) - 2];
+            piece.pos = [0, Math.round(width / 2) - 2];
             break;
         default:
             piece = clonePiece(PieceO);
-            piece.pos = [0, Math.round(getWidth() / 2) - 1];
+            piece.pos = [0, Math.round(width / 2) - 1];
     }
 
     return piece;

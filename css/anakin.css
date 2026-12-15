@@ -1,0 +1,47 @@
+body {
+    min-height: 50vh;
+}
+
+ul {
+    /*remove os bullet points da lista*/
+    list-style-type: none;
+}
+
+.main-menu {
+    width: 75%;
+}
+
+button {
+    border-width: 2px;
+    border-style: outset;
+    margin: 5px auto;
+}
+
+button:hover {
+    border-style: inset;
+}
+
+#newGame {
+    background-color: #8839ef;
+}
+
+#player {
+    background-color: #04a5e5;
+}
+
+#settings {
+    background-color: #df8e1d;
+}
+
+.newGameButton {
+    background-color: #8839ef;
+    color: #ccd0da;
+}
+
+.modal-content {
+    border-radius: 1px;
+    border-width: 5px;
+    border-color: #ccd0da;
+    border-style: outset;
+    background-color: #ccd0da;
+}

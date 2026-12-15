@@ -1,6 +1,6 @@
 - [ ] main screen
-    - [ ] logo
-        - [ ] colorir as letras
+    - [x] logo
+        - [x] colorir as letras
     - [ ] novo jogo
         - [ ] escolher dificuldade/velocidade
             - incremental
@@ -12,8 +12,8 @@
     - [ ] high scores
         - [ ] opção para escolher o modo
 - [ ] pausar jogo
-    - [ ] pausar tempo
-    - [ ] parar listener de teclas
+    - [x] pausar tempo
+    - [x] parar listener de teclas
     - [ ] opções de jogo
 - [ ] definições
     - [ ] mudar teclas para jogar
@@ -34,6 +34,6 @@
 - [ ] fim de jogo
     - [x] parar tempo e listener de teclas
     - [ ] mostrar contagem de teclas e tempo
-    - [ ] animação de encher o tabuleiro com peças
+    - [x] animação de encher o tabuleiro com peças
         - for de baixo para cima das linhas do tabu, trocar os pontos por uma letra e atualizar o tabu com setInterval
-    - [ ] perguntar para guardar pontuação, guarda também definições de jogador e dificuldade
+    - [x] perguntar para guardar pontuação, guarda também definições de jogador e dificuldade

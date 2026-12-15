@@ -14,20 +14,61 @@
 </head>
 
 <body>
-<div class="container position-relative">
+<div class="container min-vh-100 d-flex flex-column justify-content-center align-items-center">
     <div class="row">
         <div class="col-12">
-            <img alt="Tetris escrito com as peças de Tetris" class="img-fluid" src="img/tetris_logo.png">
+            <img alt="Tetris escrito com as peças de Tetris" class="img-fluid" id="logo" src="img/tetris_logo.png">
         </div>
     </div>
     <div class="row">
         <div class="col-12">
-            <button class="btn btn-outline-primary" type="button">Novo Jogo</button>
+            <ul>
+                <li>
+                    <button class="main-menu" id="newGame" onclick="newGame();">Novo Jogo</button>
+                </li>
+                <li>
+                    <button class="main-menu" id="player">Carregar Jogador</button>
+                </li>
+                <li>
+                    <button class="main-menu" data-bs-target="#settingsModal" data-bs-toggle="modal" id="settings"
+                            type="button">
+                        Definições
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+<div class="container">
+    <div class="row">
+        <div class="col-12">
+            <div aria-hidden="true" aria-labelledby="settingsModalLabel" class="modal fade" id="settingsModal"
+                 tabindex="-1">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h1 class="modal-title fs-5" id="settingsModalLabel">Modal title</h1>
+                            <button aria-label="Close" class="btn-close" data-bs-dismiss="modal" type="button"></button>
+                        </div>
+                        <div class="modal-body">
+                            ...
+                        </div>
+                        <div class="modal-footer">
+                            <button data-bs-dismiss="modal" type="button">Salvar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 </div>
 <script crossorigin="anonymous" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
         src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    function newGame() {
+        window.location.href = "tetris.html";
+    }
+</script>
 </body>
 
 </html>
