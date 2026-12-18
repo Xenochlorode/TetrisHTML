@@ -1,0 +1,135 @@
+<div class="settings-modal" id="settingsModal">
+    <!-- Modal content -->
+    <div class="settings-modal-content">
+        <div class="settings-modal-header">
+            <span class="close" onclick="dismissModal();">&times;</span>
+            <h2>Definições</h2>
+            <hr>
+        </div>
+        <div class="settings-modal-body">
+            <div class="warpper">
+                <input checked class="radio" id="one" name="group" type="radio"/>
+                <input class="radio" id="two" name="group" type="radio"/>
+                <div class="tabs">
+                    <label class="tab" for="one" id="one-tab">Áudio</label>
+                    <label class="tab" for="two" id="two-tab">Configuração de Teclado</label>
+                </div>
+                <div class="panels">
+                    <div class="panel" id="one-panel">
+                        <label class="panel-title" for="music-range">Música</label>
+                        <br>
+                        <input id="music-range" max="10" min="0" step="1" type="range" value="5"/>
+                        <br>
+                        <output for="music-range" id="musicValue"></output>
+                        <br>
+                        <hr>
+                        <label class="panel-title" for="sound-range">Som</label>
+                        <br>
+                        <input id="sound-range" max="10" min="0" step="1" type="range" value="5"/>
+                        <br>
+                        <output for="sound-range" id="soundValue"></output>
+                    </div>
+                    <div class="panel" id="two-panel">
+                        <div class="keybind-row" data-action="moveLeft">
+                            <span>Move Left</span>
+                            <button class="keybind-btn" data-action="moveLeft">A</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="settings-modal-footer">
+                <button class="btn" onclick="dismissModal();" type="button">Cancelar</button>
+                <button class="btn" id="saveSettings" type="button">Salvar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="js/r2-d2.js"></script>
+<script>
+    const keymap = {
+        moveLeft: "KeyA",
+        moveRight: "KeyD",
+        jump: "Space",
+        pause: "Escape"
+    };
+
+    function refreshLabels() {
+        document.querySelectorAll(".keybind-btn").forEach(btn => {
+            btn.textContent = prettyPrint(keymap[btn.dataset.action]);
+        });
+    }
+
+    function prettyPrint(code) {
+        return code.replace("Key", "").replace("Digit", "")
+            .replace("Space", "Spacebar")
+            .replace("Arrow", "→ ");
+    }
+    
+    document.querySelectorAll(".keybind-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+            btn.textContent = "Press a key…";
+            btn.classList.add("listening");
+
+            const onKey = (e) => {
+                e.preventDefault();
+
+                // Escape cancels rebinding instead of binding itself
+                if (e.code === "Escape") {
+                    cleanup();
+                    return;
+                }
+
+                const action = btn.dataset.action;
+                const conflict = Object.entries(keymap)
+                    .find(([a, code]) => code === e.code && a !== action);
+
+                if (conflict) {
+                    // either reject, or steal the binding from the other action:
+                    keymap[conflict[0]] = null;
+                    alert(`${prettyPrint(e.code)} was bound to ${conflict[0]}`);
+                }
+
+                keymap[action] = e.code;
+                cleanup();
+            };
+
+            const onBlur = () => cleanup(); // tab lost focus mid-capture
+
+            function cleanup() {
+                document.removeEventListener("keydown", onKey);
+                window.removeEventListener("blur", onBlur);
+                btn.classList.remove("listening");
+                refreshLabels();
+                saveKeymap();
+            }
+
+            document.addEventListener("keydown", onKey);
+            window.addEventListener("blur", onBlur);
+        });
+    });
+
+    function initSettingsModal() {
+        const musicInput = document.getElementById('music-range');
+        const musicOutput = document.getElementById('musicValue');
+
+        // restore previously saved values when opening
+        musicInput.value = localStorage.getItem("music") ?? 5;
+        musicOutput.textContent = musicInput.value;
+
+        musicInput.addEventListener('input', function () {
+            musicOutput.textContent = this.value;
+        });
+
+        const soundInput = document.getElementById('sound-range');
+        const soundOutput = document.getElementById('soundValue');
+        soundInput.value = localStorage.getItem("sound") ?? 5;
+        soundOutput.textContent = soundInput.value;
+
+        soundInput.addEventListener('input', function () {
+            soundOutput.textContent = this.value;
+        });
+    }
+
+    initSettingsModal()
+</script>

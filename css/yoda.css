@@ -1,0 +1,147 @@
+@font-face {
+    font-family: VT323;
+    src: url("../fonts/VT323-Regular.ttf");
+}
+
+body {
+    font-family: "VT323", monospace, "Adwaita Mono";
+}
+
+/* modal vem de w3schools */
+/* The Modal (background) */
+.settings-modal {
+    position: fixed; /* Stay in place */
+    z-index: 10; /* Sit on top */
+    left: 0;
+    top: 0;
+    width: 100%; /* Full width */
+    height: 100%; /* Full height */
+    overflow: auto; /* Enable scroll if needed */
+    background-color: rgb(0, 0, 0); /* Fallback color */
+    background-color: rgba(0, 0, 0, 0.4); /* Black w/ opacity */
+    place-items: center;
+}
+
+/* Modal Content */
+.settings-modal-content {
+    position: relative;
+    background-color: #ccd0da;
+    margin: auto;
+    padding: 0;
+    border-width: 5px;
+    border-style: outset;
+    border-color: #ccd0da;
+    width: 30%;
+    animation-name: animateTop;
+    animation-duration: 0.4s;
+}
+
+/* Modal Header */
+.settings-modal-header {
+    padding: 2px 16px;
+}
+
+/* Modal Body */
+.settings-modal-body {
+    padding: 10px;
+    margin: 10px;
+}
+
+/* Modal Footer */
+.settings-modal-footer {
+    float: right;
+    padding: 2px 16px;
+}
+
+/* Add Animation */
+@keyframes animateTop {
+    from {
+        top: -300px;
+        opacity: 0;
+    }
+    to {
+        top: 0;
+        opacity: 1;
+    }
+}
+
+/* The Close Button */
+.close {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.close:hover,
+.close:focus {
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/* tabs vem de https://freefrontend.com/css-tabs/#only-css-tabs-panel-l */
+.warpper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.tab {
+    font-size: 20px;
+    cursor: pointer;
+    padding: 10px 20px;
+    margin: 0 2px;
+    background: #000;
+    display: inline-block;
+    color: #fff;
+}
+
+.panels {
+    min-height: 200px;
+    width: 100%;
+    max-width: 500px;
+    border-radius: 3px;
+    overflow: hidden;
+    background-color: #acb0be;
+    border-color: #acb0be;
+    border-style: inset;
+    padding: 10px;
+}
+
+.panel {
+    display: none;
+    animation: fadein 0.8s;
+}
+
+@keyframes fadein {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.panel-title {
+    font-size: 1.5em;
+    font-weight: bold;
+}
+
+.radio {
+    display: none;
+}
+
+#one:checked ~ .panels #one-panel,
+#two:checked ~ .panels #two-panel,
+#three:checked ~ .panels #three-panel {
+    display: block;
+}
+
+#one:checked ~ .tabs #one-tab,
+#two:checked ~ .tabs #two-tab,
+#three:checked ~ .tabs #three-tab {
+    background: #fffffff6;
+    color: #000;
+    border-top: 3px solid #000;
+}
