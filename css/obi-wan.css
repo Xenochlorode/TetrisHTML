@@ -6,6 +6,7 @@
 body {
     font-family: "VT323", monospace, "Adwaita Mono";
     background-image: url('../img/tetris_background.png');
+    overflow-x: hidden;
 }
 
 h1 {

@@ -39,75 +39,13 @@
             </div>
             <div class="settings-modal-footer">
                 <button class="btn" onclick="dismissModal();" type="button">Cancelar</button>
-                <button class="btn" id="saveSettings" type="button">Salvar</button>
+                <button class="btn" id="saveSettings" onclick="dismissModal();" type="button">Salvar</button>
             </div>
         </div>
     </div>
 </div>
 
-<script src="js/r2-d2.js"></script>
 <script>
-    const keymap = {
-        moveLeft: "KeyA",
-        moveRight: "KeyD",
-        jump: "Space",
-        pause: "Escape"
-    };
-
-    function refreshLabels() {
-        document.querySelectorAll(".keybind-btn").forEach(btn => {
-            btn.textContent = prettyPrint(keymap[btn.dataset.action]);
-        });
-    }
-
-    function prettyPrint(code) {
-        return code.replace("Key", "").replace("Digit", "")
-            .replace("Space", "Spacebar")
-            .replace("Arrow", "→ ");
-    }
-    
-    document.querySelectorAll(".keybind-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-            btn.textContent = "Press a key…";
-            btn.classList.add("listening");
-
-            const onKey = (e) => {
-                e.preventDefault();
-
-                // Escape cancels rebinding instead of binding itself
-                if (e.code === "Escape") {
-                    cleanup();
-                    return;
-                }
-
-                const action = btn.dataset.action;
-                const conflict = Object.entries(keymap)
-                    .find(([a, code]) => code === e.code && a !== action);
-
-                if (conflict) {
-                    // either reject, or steal the binding from the other action:
-                    keymap[conflict[0]] = null;
-                    alert(`${prettyPrint(e.code)} was bound to ${conflict[0]}`);
-                }
-
-                keymap[action] = e.code;
-                cleanup();
-            };
-
-            const onBlur = () => cleanup(); // tab lost focus mid-capture
-
-            function cleanup() {
-                document.removeEventListener("keydown", onKey);
-                window.removeEventListener("blur", onBlur);
-                btn.classList.remove("listening");
-                refreshLabels();
-                saveKeymap();
-            }
-
-            document.addEventListener("keydown", onKey);
-            window.addEventListener("blur", onBlur);
-        });
-    });
 
     function initSettingsModal() {
         const musicInput = document.getElementById('music-range');

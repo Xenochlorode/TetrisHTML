@@ -13,6 +13,8 @@ let points,
 
 const height = 16,
     width = 10,
+    nextBoardWidth = 5,
+    nextBoardHeight = 6,
     theme = document.getElementById("theme");
 
 theme.loop = true;
@@ -285,6 +287,7 @@ function rotatePiece(piece) {
 
 function deleteFullLines() {
     let soundPlayed = false
+    const deleteLineSound = document.getElementById("line-clear");
     // itera pelas linhas do tabuleiro
     let deletedLines = 0;
     for (let i = 0; i < board.length; i++) {
@@ -297,7 +300,8 @@ function deleteFullLines() {
         }
         if (fullBits === width) {
             if (!soundPlayed) {
-                document.getElementById("line-clear").play();
+                deleteLineSound.volume = getVolume("sound");
+                deleteLineSound.play();
                 // assegura que só toca uma vez quando várias linhas são eliminadas
                 soundPlayed = true;
             }
@@ -335,11 +339,13 @@ function awardPoints(deletedLines) {
             break;
     }
 
+    const levelUpSound = document.getElementById("level-up");
     // evita não aumentar o nível quando se elimina 2 ou + linhas
     for (let i = 0; i < deletedLines; i++) {
         clearedLines++;
         if (gameMode === '0' && clearedLines % 7 === 0) {
-            document.getElementById("level-up").play();
+            levelUpSound.volume = getVolume("sound");
+            levelUpSound.play();
             level++;
             clearInterval(dropTimer)
             console.log(level);
@@ -439,36 +445,36 @@ function newPiece() {
     const pieces = ["T", "L", "J", "I", "S", "Z", "O"],
         newPieces = [];
     for (let i = pieces.length; i >= 0; i--) {
-        index = Math.floor(Math.random() * i);
+        const index = Math.floor(Math.random() * i);
         let piece;
         switch (index) {
             case 0:
                 piece = clonePiece(PieceT);
-                piece.pos = [0, Math.round(width / 2) - 2];
+                piece.pos = [1, Math.round(nextBoardWidth / 2) - 2];
                 break;
             case 1:
                 piece = clonePiece(PieceL);
-                piece.pos = [0, Math.round(width / 2) - 1];
+                piece.pos = [1, Math.round(nextBoardWidth / 2) - 1];
                 break;
             case 2:
                 piece = clonePiece(PieceJ);
-                piece.pos = [0, Math.round(width / 2) - 2];
+                piece.pos = [1, Math.round(nextBoardWidth / 2) - 2];
                 break;
             case 3:
                 piece = clonePiece(PieceI);
-                piece.pos = [0, Math.round(width / 2) - 1];
+                piece.pos = [1, Math.round(nextBoardWidth / 2) - 1];
                 break;
             case 4:
                 piece = clonePiece(PieceS);
-                piece.pos = [0, Math.round(width / 2) - 2];
+                piece.pos = [1, Math.round(nextBoardWidth / 2) - 2];
                 break;
             case 5:
                 piece = clonePiece(PieceZ);
-                piece.pos = [0, Math.round(width / 2) - 2];
+                piece.pos = [1, Math.round(nextBoardWidth / 2) - 2];
                 break;
             default:
                 piece = clonePiece(PieceO);
-                piece.pos = [0, Math.round(width / 2) - 1];
+                piece.pos = [1, Math.round(nextBoardWidth / 2) - 1];
         }
         newPieces.push(piece);
         pieces.splice(index, 1);
@@ -478,6 +484,28 @@ function newPiece() {
 
 function nextPiece() {
     const piece = nextPieces[0];
+    switch (piece.pieceType) {
+        case 'T':
+            piece.pos = [0, Math.round(width / 2) - 2];
+            break;
+        case 'L':
+            piece.pos = [0, Math.round(width / 2) - 1];
+            break;
+        case 'J':
+            piece.pos = [0, Math.round(width / 2) - 2];
+            break;
+        case 'I':
+            piece.pos = [0, Math.round(width / 2) - 1];
+            break;
+        case 'S':
+            piece.pos = [0, Math.round(width / 2) - 2];
+            break;
+        case 'Z':
+            piece.pos = [0, Math.round(width / 2) - 2];
+            break;
+        default:
+            piece.pos = [0, Math.round(width / 2) - 1];
+    }
     nextPieces.splice(0, 1);
     if (nextPieces.length === 0) {
         nextPieces = newPiece();
