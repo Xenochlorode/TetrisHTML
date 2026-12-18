@@ -14,7 +14,7 @@ const PieceT = {
         ['T', 'T', 'T'],
         ['.', 'T', '.']
     ],
-    pos: [0, 4]
+    pos: [0, 0]
 };
 
 const PieceL = {
@@ -24,7 +24,7 @@ const PieceL = {
         ['L', '.'],
         ['L', 'L']
     ],
-    pos: [0, 5]
+    pos: [0, 0]
 };
 
 const PieceJ = {
@@ -34,7 +34,7 @@ const PieceJ = {
         ['.', 'J'],
         ['J', 'J']
     ],
-    pos: [0, 4]
+    pos: [0, 0]
 };
 
 const PieceI = {
@@ -45,7 +45,7 @@ const PieceI = {
         ['I'],
         ['I']
     ],
-    pos: [0, 5]
+    pos: [0, 0]
 };
 
 const PieceO = {
@@ -54,7 +54,7 @@ const PieceO = {
         ['O', 'O'],
         ['O', 'O']
     ],
-    pos: [0, 5]
+    pos: [0, 0]
 };
 
 const PieceS = {
@@ -63,7 +63,7 @@ const PieceS = {
         ['S', 'S', '.'],
         ['.', 'S', 'S']
     ],
-    pos: [0, 4]
+    pos: [0, 0]
 };
 
 const PieceZ = {
@@ -72,5 +72,5 @@ const PieceZ = {
         ['.', 'Z', 'Z'],
         ['Z', 'Z', '.']
     ],
-    pos: [0, 4]
+    pos: [0, 0]
 }

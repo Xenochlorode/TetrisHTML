@@ -1,7 +1,11 @@
-@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+@font-face {
+    font-family: VT323;
+    src: url("../fonts/VT323-Regular.ttf");
+}
 
 body {
     font-family: "VT323", monospace, "Adwaita Mono";
+    background-image: url('../img/tetris_background.png')
 }
 
 ul {
@@ -24,12 +28,16 @@ button:hover {
     border-style: inset;
 }
 
+#logo {
+    margin-bottom: 10px;
+}
+
 #newGame {
     background-color: #d20f39;
     border-color: #d20f39;
 }
 
-#player {
+#howTo {
     background-color: #1e66f5;
     border-color: #1e66f5;
 }
@@ -62,4 +70,16 @@ button:hover {
     border-color: #ccd0da;
     border-style: outset;
     background-color: #ccd0da;
+}
+
+.modal-body {
+    padding: 10px;
+    margin: 10px;
+    background-color: #acb0be;
+    border-color: #acb0be;
+    border-style: inset;
+}
+
+.nav-link {
+    color: #1e66f5;
 }

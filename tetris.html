@@ -8,30 +8,115 @@
 
 
     <link href="css/obi-wan.css" rel="stylesheet">
+    <link href="css/yoda.css" rel="stylesheet">
 </head>
 
-<body onload="start()">
-<label for="mode">Modo de jogo</label>
-<input id="mode" max="3" min="0" placeholder="" type="number">
-<br><br>
-<button onclick="start();" type="submit">Aceitar</button>
-<br><br>
-<button id="pause" onclick="pauseGame();" type="submit">Pausar</button>
-<br><br>
-<button onclick="moveLeft();">
-    <-
-</button>
-<button onclick="moveRight();">->
-</button>
-<button onclick="rotate();">@</button>
-<button onclick="moveDown();">\|/</button>
-<br>
-<h3 id="points">Pontuação: 0</h3>
-<h3 id="time">0:00</h3>
-<table id="bob"></table>
+<body>
+<audio id="theme" src="audio/theme.mp3"></audio>
+<audio id="line-clear" src="audio/line_clear.wav"></audio>
+<audio id="level-up" src="audio/level_up.wav"></audio>
+<audio id="game-over" src="audio/game_over.wav"></audio>
+
+<div id="tetris">
+    <div id="left">
+        <div id="nextPieceBoard">
+            <table id="nextBob"></table>
+        </div>
+    </div>
+    <div id="middle">
+        <div id="board">
+            <table id="bob"></table>
+        </div>
+
+        <div id="controls">
+            <button class="btn" onclick="moveLeft();">
+                <-
+            </button>
+            <button class="btn" onclick="moveRight();">->
+            </button>
+            <button class="btn" onclick="rotate();">@</button>
+            <button class="btn" onclick="moveDown();">\|/</button>
+        </div>
+    </div>
+
+    <button class="btn" id="pause" onclick="pauseGame();" type="button">Pausar</button>
+
+    <div id="right">
+        <div id="stats">
+            <h3 id="points">Pontuação: 0</h3>
+            <h3 id="time">0:00</h3>
+        </div>
+    </div>
+</div>
+
+<div class="overlay hidden" id="countdown-div">
+    <h1 id="countdown">3</h1>
+</div>
+
+<div class="overlay hidden" id="pause-menu">
+    <h1>TETRIS</h1>
+    <button class="btn" onclick="resumeGame();">Resumir</button>
+    <button class="btn" onclick="newGame();">New Game</button>
+    <button class="btn" onclick="loadSettings();">Definições</button>
+    <button class="btn" onclick="goToMain();">Main Menu</button>
+</div>
+
+<div id="settings-modal"></div>
 
 <script src="js/pieces.js"></script>
 <script src="js/c-3po.js"></script>
+
+<script>
+    start(); //começa o jogo imediatamente ao carregar página
+
+    function newGame() {
+        document.getElementById("pause-menu").style.display = "none";
+        start()
+    }
+
+    function goToMain() {
+        window.location.href = "index.html";
+    }
+
+    function dismissModal() {
+        document.getElementById("settingsModal").style.display = "none";
+    }
+
+    function initSettingsModal() {
+        const musicInput = document.getElementById("music-range");
+        const musicOutput = document.getElementById("musicValue");
+
+        // restore previously saved values when opening
+        musicInput.value = localStorage.getItem("music") ?? 5; // ?? retorna 5 se o outro for null
+        musicOutput.textContent = musicInput.value;
+
+        musicInput.addEventListener("input", function () {
+            musicOutput.textContent = musicInput.value;
+        });
+
+        const soundInput = document.getElementById("sound-range");
+        const soundOutput = document.getElementById("soundValue");
+        soundInput.value = localStorage.getItem("sound") ?? 5;
+        soundOutput.textContent = soundInput.value;
+
+        soundInput.addEventListener("input", function () {
+            soundOutput.textContent = soundInput.value;
+        });
+
+        document.getElementById("saveSettings").addEventListener("click", function () {
+            localStorage.setItem("music", musicInput.value);
+            localStorage.setItem("sound", soundInput.value);
+
+        });
+    }
+
+    async function loadSettings() {
+        const settings = await fetch("settings.html");
+        document.getElementById("settings-modal").innerHTML = await settings.text();
+        document.getElementById("settingsModal").style.display = "grid";
+        initSettingsModal();
+    }
+</script>
 
 </body>
 

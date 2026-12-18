@@ -11,9 +11,11 @@
           integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" rel="stylesheet">
 
     <link href="css/anakin.css" rel="stylesheet">
+    <link href="css/yoda.css" rel="stylesheet">
 </head>
 
 <body>
+
 <div class="container min-vh-100 d-flex flex-column justify-content-center align-items-center">
     <div class="row">
         <div class="col-12">
@@ -29,10 +31,12 @@
                     </button>
                 </li>
                 <li>
-                    <button class="main-menu" id="player">Carregar Jogador</button>
+                    <button class="main-menu" data-bs-target="#howToModal" data-bs-toggle="modal" id="howTo">Como
+                        Jogar
+                    </button>
                 </li>
                 <li>
-                    <button class="main-menu" data-bs-target="#settingsModal" data-bs-toggle="modal" id="settings"
+                    <button class="main-menu" id="settings" onclick="loadSettings();"
                             type="button">Definições
                     </button>
                 </li>
@@ -87,19 +91,28 @@
 <div class="container">
     <div class="row">
         <div class="col-12">
-            <div aria-hidden="true" aria-labelledby="settingsModalLabel" class="modal fade" id="settingsModal"
-                 tabindex="-1">
+            <div aria-hidden="true" aria-labelledby="newGame" class="modal fade" id="howToModal" tabindex="-1">
                 <div class="modal-dialog modal-dialog-centered">
                     <div class="modal-content">
                         <div class="modal-header">
-                            <h1 class="modal-title fs-5" id="settingsModalLabel">Modal title</h1>
+                            <h1 class="modal-title fs-5" id="howToModalLabel">Como jogar</h1>
                             <button aria-label="Close" class="btn-close" data-bs-dismiss="modal" type="button"></button>
                         </div>
                         <div class="modal-body">
-                            ...
-                        </div>
-                        <div class="modal-footer">
-                            <button data-bs-dismiss="modal" type="button">Salvar</button>
+                            <div class="row justify-content-center">
+                                <div class="row justify-content-center">
+                                    <h3>Objetivo</h3>
+                                    <p>Encaixar as peças que caem para preencher linhas horizontais completas. Quando
+                                        uma linha fica totalmente preenchida, ela desaparece e tudo que está acima desce
+                                        uma casa. Ganha-se pontos por cada linha eliminada — eliminar várias linhas de
+                                        uma vez vale mais pontos.</p>
+                                    <hr>
+                                    <h3>Controlos</h3>
+                                    <p>← / → : mover a peça para os lados<br>
+                                        ↓ : acelerar a queda da peça (soft drop)<br>
+                                        ↑ : girar a peça no sentido horário</p>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -107,13 +120,57 @@
         </div>
     </div>
 </div>
+
+<div id="settings-modal"></div>
+
 <script crossorigin="anonymous" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
         src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
-<script src="js/c-3po.js"></script>
+
+<script src="js/r2-d2.js"></script>
+
 <script>
+    function dismissModal() {
+        document.getElementById("settingsModal").style.display = "none";
+    }
+
+    function initSettingsModal() {
+        const musicInput = document.getElementById("music-range");
+        const musicOutput = document.getElementById("musicValue");
+
+        // restore previously saved values when opening
+        musicInput.value = localStorage.getItem("music") ?? 5; // ?? retorna 5 se o outro for null
+        musicOutput.textContent = musicInput.value;
+
+        musicInput.addEventListener("input", function () {
+            musicOutput.textContent = musicInput.value;
+        });
+
+        const soundInput = document.getElementById("sound-range");
+        const soundOutput = document.getElementById("soundValue");
+        soundInput.value = localStorage.getItem("sound") ?? 5;
+        soundOutput.textContent = soundInput.value;
+
+        soundInput.addEventListener("input", function () {
+            soundOutput.textContent = soundInput.value;
+        });
+
+        document.getElementById("saveSettings").addEventListener("click", function () {
+            localStorage.setItem("music", musicInput.value);
+            localStorage.setItem("sound", soundInput.value);
+
+        });
+    }
+
     function newGame(mode) {
         sessionStorage.setItem("gameMode", mode)
         window.location.href = "tetris.html";
+    }
+
+    async function loadSettings() {
+        const settings = await fetch("settings.html");
+        document.getElementById("settings-modal").innerHTML = await settings.text();
+        document.getElementById("settingsModal").style.display = "grid";
+        initSettingsModal();
     }
 </script>
 </body>

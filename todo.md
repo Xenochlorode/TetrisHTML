@@ -1,8 +1,8 @@
 - [ ] main screen
     - [x] logo
         - [x] colorir as letras
-    - [ ] novo jogo
-        - [ ] escolher dificuldade/velocidade
+    - [x] novo jogo
+        - [x] escolher dificuldade/velocidade
             - incremental
             - fácil
             - médio
