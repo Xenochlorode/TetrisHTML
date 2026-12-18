@@ -30,11 +30,6 @@ function start() {
     highScore = getHighScore(gameMode);
     points = clearedLines = time = 0;
     level = 1;
-    if (!isNaN(timer)) { //jogo recomeçado
-        clearInterval(timer);
-        clearInterval(dropTimer);
-        document.getElementById("points").innerText = "Pontuação: 0";
-    }
 
     printBoard();
     printBoard(nextPieceBoard, nextPieces[0], "nextBob", "nextPieceBoard");
@@ -104,6 +99,12 @@ function countdown() {
             count = 3;
             clearInterval(countInterval);
             countdownDiv.style.display = "none";
+            if (!isNaN(timer)) { //jogo recomeçado
+                clearInterval(timer);
+                clearInterval(dropTimer);
+                document.getElementById("points").innerText = "Pontuação: 0";
+                theme.currentTime = 0;
+            }
             timer = gameTimer();
             dropTimer = fallTimer();
             document.addEventListener("keydown", keyboardListener);
