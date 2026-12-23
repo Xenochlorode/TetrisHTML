@@ -1,30 +1,31 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-pt">
 
 <head>
     <meta charset="UTF-8">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
     <title>Tetris</title>
 
-    <link href="img/favicon.ico" rel="icon" type="image/x-icon">
-    <link href="img/favicon-16x16.png" rel="icon" sizes="16x16" type="image/png">
-    <link href="img/favicon-32x32.png" rel="icon" sizes="32x32" type="image/png">
-    <link href="img/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180">
-    <link href="img/icon-192x192.png" rel="icon" sizes="192x192" type="image/png">
-    <link href="img/icon-512x512.png" rel="icon" sizes="512x512" type="image/png">
+    <link href="img/icon/favicon.ico" rel="icon" type="image/x-icon">
+    <link href="img/icon/favicon-16x16.png" rel="icon" sizes="16x16" type="image/png">
+    <link href="img/icon/favicon-32x32.png" rel="icon" sizes="32x32" type="image/png">
+    <link href="img/icon/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180">
+    <link href="img/icon/icon-192x192.png" rel="icon" sizes="192x192" type="image/png">
+    <link href="img/icon/icon-512x512.png" rel="icon" sizes="512x512" type="image/png">
 
     <link href="css/obi-wan.css" rel="stylesheet">
     <link href="css/yoda.css" rel="stylesheet">
 </head>
 
 <body>
-<audio id="theme" src="audio/theme.mp3"></audio>
-<audio id="line-clear" src="audio/line_clear.wav"></audio>
-<audio id="level-up" src="audio/level_up.wav"></audio>
-<audio id="game-over" src="audio/game_over.wav"></audio>
+<audio id="theme" preload="auto" src="audio/theme.mp3"></audio>
+<audio id="line-clear" preload="auto" src="audio/line_clear.wav"></audio>
+<audio id="level-up" preload="auto" src="audio/level_up.wav"></audio>
+<audio id="game-over" preload="auto" src="audio/game_over.wav"></audio>
 
 <div id="tetris">
     <div id="left">
+        <h3>Próxima peça</h3>
         <div id="nextPieceBoard">
             <table id="nextBob"></table>
         </div>
@@ -35,13 +36,10 @@
         </div>
 
         <div id="controls">
-            <button class="btn" onclick="moveLeft();">
-                <-
-            </button>
-            <button class="btn" onclick="moveRight();">->
-            </button>
-            <button class="btn" onclick="rotate();">@</button>
-            <button class="btn" onclick="moveDown();">\|/</button>
+            <button aria-label="Mover para a esquerda" class="btn" onclick="moveLeft();" type="button">&larr;</button>
+            <button aria-label="Mover para a direita" class="btn" onclick="moveRight();" type="button">&rarr;</button>
+            <button aria-label="Rodar" class="btn" onclick="rotate();" type="button">&#10227;</button>
+            <button aria-label="Acelerar a queda" class="btn" onclick="moveDown();" type="button">&darr;</button>
         </div>
     </div>
 
@@ -50,6 +48,9 @@
     <div id="right">
         <div id="stats">
             <h3 id="points">Pontuação: 0</h3>
+            <h3 id="highScore">Recorde: 0</h3>
+            <h3 id="level">Nível: 1</h3>
+            <h3 id="lines">Linhas: 0</h3>
             <h3 id="time">0:00</h3>
         </div>
     </div>
@@ -60,15 +61,17 @@
 </div>
 
 <div class="overlay hidden" id="pause-menu">
-    <h1>TETRIS</h1>
-    <button class="btn" onclick="resumeGame();">Resumir</button>
-    <button class="btn" onclick="newGame();">New Game</button>
-    <button class="btn" onclick="loadSettings();">Definições</button>
-    <button class="btn" onclick="goToMain();">Main Menu</button>
+    <h1 id="pause-title">TETRIS</h1>
+    <h2 class="hidden" id="final-score"></h2>
+    <button class="btn" id="resume" onclick="resumeGame();" type="button">Resumir</button>
+    <button class="btn" onclick="newGame();" type="button">Novo Jogo</button>
+    <button class="btn" onclick="loadSettings();" type="button">Definições</button>
+    <button class="btn" onclick="goToMain();" type="button">Menu Principal</button>
 </div>
 
 <div id="settings-modal"></div>
 
+<script src="js/r2-d2.js"></script>
 <script src="js/pieces.js"></script>
 <script src="js/c-3po.js"></script>
 
@@ -77,50 +80,11 @@
 
     function newGame() {
         document.getElementById("pause-menu").style.display = "none";
-        start()
+        start();
     }
 
     function goToMain() {
         window.location.href = "index.html";
-    }
-
-    function dismissModal() {
-        document.getElementById("settingsModal").style.display = "none";
-    }
-
-    function initSettingsModal() {
-        const musicInput = document.getElementById("music-range");
-        const musicOutput = document.getElementById("musicValue");
-
-        // restore previously saved values when opening
-        musicInput.value = localStorage.getItem("music") ?? 5; // ?? retorna 5 se o outro for null
-        musicOutput.textContent = musicInput.value;
-
-        musicInput.addEventListener("input", function () {
-            musicOutput.textContent = musicInput.value;
-        });
-
-        const soundInput = document.getElementById("sound-range");
-        const soundOutput = document.getElementById("soundValue");
-        soundInput.value = localStorage.getItem("sound") ?? 5;
-        soundOutput.textContent = soundInput.value;
-
-        soundInput.addEventListener("input", function () {
-            soundOutput.textContent = soundInput.value;
-        });
-
-        document.getElementById("saveSettings").addEventListener("click", function () {
-            localStorage.setItem("music", musicInput.value);
-            localStorage.setItem("sound", soundInput.value);
-
-        });
-    }
-
-    async function loadSettings() {
-        const settings = await fetch("settings.html");
-        document.getElementById("settings-modal").innerHTML = await settings.text();
-        document.getElementById("settingsModal").style.display = "grid";
-        initSettingsModal();
     }
 </script>
 

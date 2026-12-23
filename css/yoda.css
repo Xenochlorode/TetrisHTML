@@ -32,6 +32,8 @@ body {
     border-style: outset;
     border-color: #ccd0da;
     width: 30%;
+    min-width: 320px;
+    max-width: 95%;
     animation-name: animateTop;
     animation-duration: 0.4s;
 }
@@ -78,6 +80,33 @@ body {
     color: black;
     text-decoration: none;
     cursor: pointer;
+}
+
+.keybind-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+    font-size: 18px;
+}
+
+.keybind-btn {
+    font-family: inherit;
+    font-size: 18px;
+    min-width: 110px;
+    margin: 0;
+    flex-shrink: 0;
+}
+
+#resetKeys {
+    margin-top: 10px;
+    border: 2px outset #ccd0da;
+    font-family: inherit;
+}
+
+.keybind-btn.listening {
+    background-color: #df8e1d;
 }
 
 /* tabs vem de https://freefrontend.com/css-tabs/#only-css-tabs-panel-l */

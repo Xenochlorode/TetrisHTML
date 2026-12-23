@@ -3,10 +3,14 @@
     src: url("../fonts/VT323-Regular.ttf");
 }
 
+* {
+    box-sizing: border-box;
+}
+
 body {
+    margin: 0;
     font-family: "VT323", monospace, "Adwaita Mono";
     background-image: url('../img/tetris_background.png');
-    overflow-x: hidden;
 }
 
 h1 {
@@ -85,12 +89,23 @@ button:hover {
 
 }
 
-h1 {
+h1, h2 {
     color: white;
 }
 
+#pause-menu .btn {
+    font-family: inherit;
+    font-size: 24px;
+    min-width: 200px;
+}
+
+#controls .btn {
+    font-size: 24px;
+    min-width: 48px;
+}
+
 .overlay {
-    position: absolute;
+    position: fixed;
     width: 100%;
     height: 100%;
     left: 0;

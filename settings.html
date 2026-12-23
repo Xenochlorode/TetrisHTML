@@ -1,5 +1,6 @@
 <div class="settings-modal" id="settingsModal">
     <!-- Modal content -->
+    <!-- a lógica deste modal está em js/r2-d2.js (scripts inseridos com innerHTML não correm) -->
     <div class="settings-modal-content">
         <div class="settings-modal-header">
             <span class="close" onclick="dismissModal();">&times;</span>
@@ -30,44 +31,34 @@
                         <output for="sound-range" id="soundValue"></output>
                     </div>
                     <div class="panel" id="two-panel">
-                        <div class="keybind-row" data-action="moveLeft">
-                            <span>Move Left</span>
-                            <button class="keybind-btn" data-action="moveLeft">A</button>
+                        <div class="keybind-row">
+                            <span>Mover para a esquerda</span>
+                            <button class="keybind-btn" data-action="moveLeft" type="button"></button>
                         </div>
+                        <div class="keybind-row">
+                            <span>Mover para a direita</span>
+                            <button class="keybind-btn" data-action="moveRight" type="button"></button>
+                        </div>
+                        <div class="keybind-row">
+                            <span>Acelerar a queda</span>
+                            <button class="keybind-btn" data-action="moveDown" type="button"></button>
+                        </div>
+                        <div class="keybind-row">
+                            <span>Rodar a peça</span>
+                            <button class="keybind-btn" data-action="rotate" type="button"></button>
+                        </div>
+                        <div class="keybind-row">
+                            <span>Pausar</span>
+                            <button class="keybind-btn" data-action="pause" type="button"></button>
+                        </div>
+                        <button class="btn" id="resetKeys" type="button">Repor teclas por defeito</button>
                     </div>
                 </div>
             </div>
             <div class="settings-modal-footer">
                 <button class="btn" onclick="dismissModal();" type="button">Cancelar</button>
-                <button class="btn" id="saveSettings" onclick="dismissModal();" type="button">Salvar</button>
+                <button class="btn" id="saveSettings" type="button">Salvar</button>
             </div>
         </div>
     </div>
 </div>
-
-<script>
-
-    function initSettingsModal() {
-        const musicInput = document.getElementById('music-range');
-        const musicOutput = document.getElementById('musicValue');
-
-        // restore previously saved values when opening
-        musicInput.value = localStorage.getItem("music") ?? 5;
-        musicOutput.textContent = musicInput.value;
-
-        musicInput.addEventListener('input', function () {
-            musicOutput.textContent = this.value;
-        });
-
-        const soundInput = document.getElementById('sound-range');
-        const soundOutput = document.getElementById('soundValue');
-        soundInput.value = localStorage.getItem("sound") ?? 5;
-        soundOutput.textContent = soundInput.value;
-
-        soundInput.addEventListener('input', function () {
-            soundOutput.textContent = this.value;
-        });
-    }
-
-    initSettingsModal()
-</script>

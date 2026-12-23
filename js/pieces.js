@@ -1,11 +1,3 @@
-function getHeight() {
-    return parseInt(document.getElementById("height").value);
-}
-
-function getWidth() {
-    return parseInt(document.getElementById("width").value);
-}
-
 //pos é a posição para começar a peça no meio do tabuleiro
 
 const PieceT = {
